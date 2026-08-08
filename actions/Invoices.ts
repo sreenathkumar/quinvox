@@ -14,7 +14,7 @@ export async function getInvoices() {
             throw new Error("User not authenticated");
         }
 
-        if (!isPro) {
+        if (!isPro && user.role !== 'admin') {
             return []
         }
 
@@ -43,7 +43,7 @@ export async function addInvoice(data: InvoiceData): Promise<ServerResponse> {
             throw new Error("User not authenticated");
         }
 
-        if (!isPro) {
+        if (!isPro && user.role !== 'admin') {
             return {
                 success: false,
                 message: "Access denied. Upgrade to Pro plan to add Invoice.",
@@ -113,7 +113,7 @@ export async function deleteInvoices(invoiceNumbers: string[]): Promise<ServerRe
             throw new Error("User not authenticated");
         }
 
-        if (!isPro) {
+        if (!isPro && user.role !== 'admin') {
             return {
                 success: false,
                 message: "Access denied. Upgrade to Pro plan to delete Invoices.",
@@ -163,7 +163,7 @@ export async function getRecentInvoices(length: number = 5): Promise<ServerRespo
             throw new Error("User not authenticated");
         }
 
-        if (!isPro) {
+        if (!isPro && user.role !== 'admin') {
             return {
                 success: false,
                 message: "Access denied. Upgrade to Pro plan to get recent Invoices.",

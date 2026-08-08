@@ -16,7 +16,7 @@ export async function getBillers(billerId?: string) {
             throw new Error("Not authenticated");
         }
 
-        if (!isPro) {
+        if (!isPro && user.role !== 'admin') {
             return {
                 success: false,
                 data: [],
@@ -75,7 +75,7 @@ export async function addBiller(data: BillerData) {
             throw new Error("User not authenticated");
         }
 
-        if (!isPro) {
+        if (!isPro && user.role !== 'admin') {
             return {
                 success: false,
                 message: "Access denied. Upgrade to Pro plan to add billers.",
@@ -139,7 +139,7 @@ export async function updateBiller(billerId: string, data: BillerData) {
             throw new Error("User not authenticated");
         }
 
-        if (!isPro) {
+        if (!isPro && user.role !== 'admin') {
             return {
                 success: false,
                 message: "Access denied. Upgrade to Pro plan to update billers.",
@@ -196,7 +196,7 @@ export async function deleteBiller(billerId: string) {
             throw new Error("User not authenticated");
         }
 
-        if (!isPro) {
+        if (!isPro && user.role !== 'admin') {
             return {
                 success: false,
                 message: "Access denied. Upgrade to Pro plan to delete biller.",
@@ -253,7 +253,7 @@ export async function searchBillers(query: string) {
             throw new Error("User not authenticated");
         }
 
-        if (!isPro) {
+        if (!isPro && user.role !== 'admin') {
             return {
                 success: false,
                 message: "Access denied. Upgrade to Pro plan to search billers.",
