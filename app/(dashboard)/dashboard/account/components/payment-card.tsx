@@ -62,7 +62,9 @@ async function PaymentCard() {
                                             </TableRow>
                                         )
                                     })
-                                ) : 'No transactions found.'
+                                ) : <TableRow><TableCell colSpan={9} className="text-center py-4">
+                                    No transactions found.
+                                </TableCell></TableRow>
                             }
                         </TableBody>
                     </Table>
