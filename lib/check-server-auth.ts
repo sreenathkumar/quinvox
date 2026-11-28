@@ -41,7 +41,7 @@ async function isServerAuthenticated() {
         }
 
         const userSubscription = user.subscriptions?.[0];
-        const isPro = userSubscription
+        const isPro = !!userSubscription
 
         return {
             authenticated: true,

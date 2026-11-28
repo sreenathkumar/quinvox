@@ -10,21 +10,59 @@ import { PlanProvider } from '@/contexts/PlanProvider';
 const baseURL = process.env.NEXT_PUBLIC_BASE_URL || 'https://quinvox.app';
 
 export const metadata: Metadata = {
-  title: 'Quinvox | Free Invoicing for Builders',
-  description: 'Create professional invoices within 60s with Quinvox - the Quick Invoice tool. Free online invoice creator and PDF maker for businesses and freelancers.',
+  title: {
+    default: 'Free Invoice Generator & Invoicing Software | Quinvox',
+    template: '%s | Quinvox',
+  },
+  description: 'Create professional invoices under 60s with Quinvox. A free invoice generator too and invoicing software for small businesses and freelancers. ',
+  keywords: [
+    'invoice generator',
+    'invoice generator tool',
+    'free invoicing software',
+    'free online invoice generator',
+    'PDF invoice maker',
+  ],
   icons: {
     icon: '/favicon.ico',
     apple: '/apple-touch-icon.png',
   },
+  alternates: {
+    canonical: '/'
+  },
   openGraph: {
-    title: 'Quinvox | Free Invoicing for Builders',
-    description: 'Create professional invoices within 60s with Quinvox - the Quick Invoice tool. Free online invoice creator and PDF maker for businesses and freelancers.',
+    type: 'website',
+    locale: 'en_US',
+    title: 'Quinvox — Free Invoice Generator Tool & Invoicing Software',
+    description:
+      'Create professional PDF invoices in under 60 seconds with Quinvox. A free invoice generator tool and invoicing software for small businesses and freelancers.',
     url: baseURL,
     siteName: 'Quinvox',
     images: [
-      { url: `${baseURL}/og-image.webp`, width: 1200, height: 630, alt: 'Quinvox' }
-    ]
-  }
+      {
+        url: '/og-image.webp',
+        width: 1200,
+        height: 630,
+        alt: 'Quinvox Free Online Invoice Generator',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Quinvox — Free Invoice Generator Tool & Invoicing Software',
+    description:
+      'Create professional PDF invoices in under 60 seconds with Quinvox. A free invoicing software for small businesses and freelancers.',
+    images: ['/og-image.webp'],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
 };
 
 export default function RootLayout({

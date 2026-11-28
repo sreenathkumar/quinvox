@@ -5,10 +5,14 @@ import prisma from "@/lib/prisma";
 import { addInvoice, deleteInvoices } from "./Invoices";
 
 async function syncDatabase(task: { id: string, type: string, payload: any }) {
-    const { authenticated } = await isServerAuthenticated();
+    const { authenticated, isPro, user } = await isServerAuthenticated();
 
-    if (!authenticated) {
+    if (!authenticated || !user) {
         return { success: false, message: "User not authenticated", code: 'AUTH_ERROR' };
+    }
+
+    if (!isPro && user.role !== 'admin') {
+        return { success: false, message: "Access denied. Upgrade to Pro plan to sync database.", code: 'ACCESS_DENIED' };
     }
 
     switch (task.type) {

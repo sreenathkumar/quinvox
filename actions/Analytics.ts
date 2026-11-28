@@ -39,7 +39,7 @@ export async function getAnalytics() {
             throw new Error('User not authenticated');
         }
 
-        if (!isPro) {
+        if (!isPro && user.role !== 'admin') {
             throw new Error('Analytics not available for free or expired plans');
         }
 
@@ -82,7 +82,7 @@ export async function getRevenueBarData({ from, to, timezone }: { from: string, 
             throw new Error('User not authenticated');
         }
 
-        if (!isPro) {
+        if (!isPro && user.role !== 'admin') {
             throw new Error('Analytics not available for free or expired plans');
         }
 

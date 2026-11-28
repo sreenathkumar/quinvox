@@ -14,7 +14,7 @@ export async function getClients() {
             throw new Error("User not authenticated");
         }
 
-        if (!isPro) {
+        if (!isPro && user.role !== 'admin') {
             return {
                 success: false,
                 message: "Access denied. Upgrade to Pro plan to get clients.",
@@ -70,7 +70,7 @@ export async function searchClients(query: string) {
             throw new Error("User not authenticated");
         }
 
-        if (!isPro) {
+        if (!isPro && user.role !== 'admin') {
             return {
                 success: false,
                 message: "Access denied. Upgrade to Pro plan to search clients.",
@@ -122,7 +122,7 @@ export async function addClient(data: ClientData) {
             throw new Error("User not authenticated");
         }
 
-        if (!isPro) {
+        if (!isPro && user.role !== 'admin') {
             return {
                 success: false,
                 message: "Access denied. Upgrade to Pro plan to add client.",
